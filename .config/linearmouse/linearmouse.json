@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.10.2",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.4",
   "schemes" : [
     {
       "if" : {
@@ -32,6 +32,21 @@
           "productID" : "0x82a",
           "productName" : "Microsoft Pro Intellimouse",
           "vendorID" : "0x45e"
+        }
+      },
+      "scrolling" : {
+        "reverse" : {
+          "vertical" : true
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x2510",
+          "productName" : "USB Optical Mouse",
+          "vendorID" : "0x93a"
         }
       },
       "scrolling" : {
