@@ -8,6 +8,7 @@
   	editor = vi
 	excludesfile = /Users/basti/.gitignore_global
   	autocrlf = input
+	pager = delta
 [color]
   	branch = auto
   	diff = auto
@@ -49,3 +50,10 @@
 [mergetool "sourcetree"]
 	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	dark = true
+[merge]
+	conflictStyle = zdiff3
