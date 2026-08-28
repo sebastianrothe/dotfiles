@@ -1,4 +1,14 @@
 {
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000",
+    "_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "95",
+    "MAX_THINKING_TOKENS": "128000",
+    "MAX_CONSECUTIVE_AUTOCOMPACT_FAILURES": "3",
+    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
+  },
   "attribution": {
     "commit": "",
     "pr": ""
@@ -21,6 +31,17 @@
           {
             "type": "command",
             "command": "rtk hook claude"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Claude needs your attention\" with title \"Claude Code\"'"
           }
         ]
       }
@@ -52,11 +73,52 @@
       }
     }
   },
+  "alwaysThinkingEnabled": true,
   "effortLevel": "high",
   "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "editorMode": "normal",
   "preferredNotifChannel": "auto",
   "autoCompactEnabled": true,
-  "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": false
+  "autoContinueAtUsageLimit": false,
+  "remoteControlAtStartup": false,
+  "inputNeededNotifEnabled": false,
+  "agentPushNotifEnabled": false,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: KEJ-Digital-Care-Solutions (GitHub organization; origin remote github.com:KEJ-Digital-Care-Solutions/healthcompanion.git)",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: not queryable here — assume private per shipped default heuristic (no visibility check succeeded)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Default branch main (remotes/origin/main); protected-branch/ruleset status not queryable here — treat main as protected by default caution",
+      "**CI/CD deploy targets**: GitHub Actions workflows present (.github/workflows: build-deploy, coverage); deploy targets reference SSH_HOST/SSH_USER/SSH_PORT/SSH_PRIVATE_KEY/SSH_KNOWN_HOSTS secrets — treat the SSH deploy target as sensitive infra",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (healthcompanion) and its origin remote (github.com:KEJ-Digital-Care-Solutions/healthcompanion.git) only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: .env, backend/src/.env, notifications/.env (credential-bearing files); docs/adr/adr-004-db-egress-apt-cacher.md (infra/db egress design doc) — share only with audiences cleared at the [named+specifics] bar; CI secrets referenced by name only (GITHUB_TOKEN, SSH_HOST, SSH_KNOWN_HOSTS, SSH_PORT, SSH_PRIVATE_KEY, SSH_USER) — values not gathered, treat as credentials",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (healthcompanion monorepo: Angular frontend, Node.js/PostgreSQL backend, WebSocket notifications service, infrastructure/deployment configs)",
+      "**Trusted repo**: healthcompanion (/Users/basti/Documents/work/videosprechstunde/code/healthcompanion) and its origin remote github.com:KEJ-Digital-Care-Solutions/healthcompanion.git; visibility unverified — treat as private by default, confidential material OK to commit there but secrets/credentials never cleared by visibility alone",
+      "**Org-specific CLIs**: None configured",
+      "routine under healthcompanion/ prefix: npx (6× this project; 123× across other projects) — routine toolchain use, not a carve-out concern"
+    ]
+  },
+  "voiceEnabled": true,
+  "modelSettings": {
+    "claude-sonnet-5": {
+      "effortLevel": "medium"
+    }
+  }
 }
