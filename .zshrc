@@ -36,9 +36,11 @@ unsetopt nomatch
 export TIMEFMT=$'\nreal\t%*E\nuser\t%*U\nsys\t%*S'
 export HOMEBREW_AUTO_UPDATE_SECS=604800
 export COMPOSER_MEMORY_LIMIT=-1
+export SCARF_ANALYTICS=false
 
 # Claude CLI
-export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
+# try another setting in ~/.claude/settings.json
+#export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
 
 #
 # Local configuration
@@ -181,6 +183,23 @@ if (( $+commands[zellij] )); then
     zellij attach "$name" --create
   }
 fi
+
+autoload -Uz add-zsh-hook
+
+_zellij_title() {
+  local title branch
+
+  if branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null); then
+    title="$branch"
+  else
+    title="${PWD:t}"
+  fi
+
+  print -Pn "\e]0;${title}\a"
+}
+
+add-zsh-hook precmd _zellij_title
+add-zsh-hook chpwd _zellij_title
 
 #
 # Git aliases
