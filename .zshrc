@@ -38,9 +38,13 @@ export HOMEBREW_AUTO_UPDATE_SECS=604800
 export COMPOSER_MEMORY_LIMIT=-1
 export SCARF_ANALYTICS=false
 
+# Colima's Docker daemon runs inside a Linux VM. Testcontainers mounts the macOS socket path (~/.colima/default/docker.sock) into its Ryuk cleanup container. That path doesn't exist inside the VM, so Ryuk can't reach Docker and dies
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+
 # Claude CLI
-# try another setting in ~/.claude/settings.json
-#export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
+export RTK_TELEMETRY_DISABLED=1
+# Google Web Developer Agent Skill Telemetry
+export DISABLE_TELEMETRY=1
 
 #
 # Local configuration
@@ -173,6 +177,7 @@ if (( $+commands[zellij] )); then
   alias zjp='zellij attach "$(basename "$PWD")" --create'
 
   zproject() {
+    /bin/pwd >/dev/null 2>&1 || { print -u2 "cwd not accessible; cd ~ first"; return 1; }
     local root parent repo name
 
     root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
@@ -185,21 +190,16 @@ if (( $+commands[zellij] )); then
 fi
 
 autoload -Uz add-zsh-hook
-
 _zellij_title() {
-  local title branch
+  [[ -n "$ZELLIJ" ]] || return
 
-  if branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null); then
-    title="$branch"
-  else
-    title="${PWD:t}"
-  fi
+  local branch
+  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null)
 
-  print -Pn "\e]0;${title}\a"
+  print -Pn '\e]0;%s\a' "${branch:-${PWD:t}}"
 }
 
 add-zsh-hook precmd _zellij_title
-add-zsh-hook chpwd _zellij_title
 
 #
 # Git aliases
