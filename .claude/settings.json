@@ -1,17 +1,8 @@
 {
-  "env": {
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000",
-    "_CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "95",
-    "MAX_THINKING_TOKENS": "128000",
-    "MAX_CONSECUTIVE_AUTOCOMPACT_FAILURES": "3",
-    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
-    "CLAUDE_CODE_NO_FLICKER": "1",
-    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
-  },
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
   "permissions": {
     "allow": [
@@ -23,6 +14,7 @@
     ],
     "defaultMode": "plan"
   },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -31,6 +23,22 @@
           {
             "type": "command",
             "command": "rtk hook claude"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.local/share/mise/installs/node/latest/bin/caveman' shrink-hook"
           }
         ]
       }
@@ -42,6 +50,106 @@
           {
             "type": "command",
             "command": "osascript -e 'display notification \"Claude needs your attention\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/basti/.caveman/bin/caveman-proxy' native-hook claude --adapter '/Users/basti/.local/share/mise/installs/node/26.8.1/lib/node_modules/@caveman-ai/cli/dist/native-hook-fast.js'"
           }
         ]
       }
@@ -57,7 +165,8 @@
   },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
-    "warp@claude-code-warp": true
+    "ponytail@ponytail": false,
+    "superpowers@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "semgrep-marketplace": {
@@ -66,23 +175,46 @@
         "repo": "semgrep/mcp-marketplace"
       }
     },
-    "claude-code-warp": {
+    "ponytail": {
       "source": {
         "source": "github",
-        "repo": "warpdotdev/claude-code-warp"
+        "repo": "DietrichGebert/ponytail"
       }
     }
   },
+  "outputStyle": "Concise",
+  "sandbox": {
+    "enabled": true
+  },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
     "mode": "hold"
   },
   "editorMode": "normal",
+  "verbose": false,
   "preferredNotifChannel": "auto",
   "autoCompactEnabled": true,
+  "precomputeCompactionEnabled": true,
   "autoContinueAtUsageLimit": false,
   "remoteControlAtStartup": false,
   "inputNeededNotifEnabled": false,
@@ -115,10 +247,5 @@
       "routine under healthcompanion/ prefix: npx (6× this project; 123× across other projects) — routine toolchain use, not a carve-out concern"
     ]
   },
-  "voiceEnabled": true,
-  "modelSettings": {
-    "claude-sonnet-5": {
-      "effortLevel": "medium"
-    }
-  }
+  "voiceEnabled": true
 }
