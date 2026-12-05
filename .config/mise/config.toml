@@ -2,4 +2,8 @@
 aube = "latest"
 cosign = "latest"
 node = "latest"
+pnpm = "latest"
 slsa-verifier = "latest"
+
+[settings]
+hook_env.chpwd_only = true
