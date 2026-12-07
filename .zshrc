@@ -234,6 +234,7 @@ alias -g .....='../../../..'
 alias -g ......='../../../../..'
 
 alias dotfiles='git -C "$HOME/Documents/projects/dotfiles"'
+alias dotcode='GIT_DIR=$HOME/Documents/projects/dotfiles/.git GIT_WORK_TREE=$HOME code -n ~'
 
 if (( $+commands[rmtrash] )); then
   alias rm='rmtrash'
