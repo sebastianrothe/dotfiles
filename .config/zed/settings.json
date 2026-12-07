@@ -19,7 +19,7 @@
     "glm-acp-agent": {
       "type": "registry",
       "default_config_options": {
-        "thought_level": "max"
+        "thought_level": "medium"
       }
     },
     "codex-acp": {
